@@ -13,6 +13,7 @@ and this crate adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 - `impact` module: `render_impact` と `ImpactVoice` (減衰する音と短い雑音から 1 回の衝撃音を計算する、音の data は使わない) `ImpactVoice::from_speed` は `ImpactMaterial` (`HardMetal` / `Soft`) と速度の変化から値を決める feature `wasm`: `renderImpact` / `renderImpactAtSpeed` 試験 `tests/analytic_impact.rs` (pitch を零交差で、音量を減衰の式で)、出力の bit は `tests/cross_target_bits.rs` で固定 長さは `MAX_IMPACT_SAMPLES` まで、pitch は sample rate の半分まで、`f32` に入らない sample を含むものは空を返す
 
 ### Changed
+- CI: 公開文の検査 (`scripts/public_text.sh` / `.github/workflows/public-text.yml` / `scripts/test_public_text.py`) を ALICE-Audit の版にそろえ、検査器の pin を ALICE-Law a5824065 に上げた 枝の最初の push はその push が新しく公開する commit だけを読む
 - `alice-det-math` を rev 固定から `branch = "main"` + `version = "0.6"` に (rev 98fd884 から main までの差は関数ごとの識別子の表の追加だけで、算術は同じ `tests/cross_target_bits.rs` の pin は不変) 他の crate と同じ 1 つの det-math に解決する
 - CI: wasm の job の wasmtime を v49.0.2 に固定し、配布物を SHA-256 (a4d6e9e3…、release の digest と手元の再計算で一致) で照合して retry 付きで取り、binary を cache する 配布元が落ち続けた時は同じ版の wasmtime-cli を crates.io から `cargo install --locked` で作る `wasmtime --version` が動かなければ fail (setup action は latest を選び、配布元の HTTP 504 で他の repository の job が落ちた) `scripts/preflight.sh` を生成器で生成し直した (main の版は公開文面の検査の step を含んでいなかった)
 
